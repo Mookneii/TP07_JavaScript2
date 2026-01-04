@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #166088;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --info-color: #17a2b8;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            transition: var(--transition);
+            padding-bottom: 100px;
+        }
+
+        body.dark-mode {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .subtitle {
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+
+        .dark-mode .subtitle {
+            color: #adb5bd;
+        }
+
+        .exercises-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+        }
+
+        .exercise {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .dark-mode .exercise {
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+        }
+
+        .exercise-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .exercise-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        h2 {
+            color: var(--primary-color);
+        }
+
+        .instructions {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .dark-mode .instructions {
+            background-color: #2d2d2d;
+        }
+
+        .instructions h3 {
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .instructions ul {
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+        }
+
+        /* To-do List Exercise */
+        .todo-container {
+            margin-top: 20px;
+        }
+
+        .todo-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        #todoInput {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ced4da;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .dark-mode #todoInput {
+            background-color: #2d2d2d;
+            border-color: #555;
+            color: #e0e0e0;
+        }
+
+        #todoInput:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.25);
+        }
+
+        #addTodoBtn {
+            padding: 12px 20px;
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        #addTodoBtn:hover {
+            background-color: #218838;
+        }
+
+        .todo-list {
+            list-style-type: none;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .dark-mode .todo-item {
+            background-color: #2d2d2d;
+        }
+
+        .todo-item.completed {
+            background-color: #d4edda;
+            text-decoration: line-through;
+            opacity: 0.8;
+        }
+
+        .dark-mode .todo-item.completed {
+            background-color: #155724;
+        }
+
+        .todo-text {
+            flex: 1;
+            margin-left: 10px;
+        }
+
+        .todo-actions button {
+            padding: 6px 12px;
+            margin-left: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .complete-btn {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .delete-btn {
+            background-color: var(--danger-color);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="exercises-container">
+            <!-- Exercise 2: To-do List -->
+            <div class="exercise">
+                <div class="exercise-title">
+                    <span class="exercise-number">2</span>
+                    <h2>Interactive To-do List</h2>
+                </div>
+
+                <div class="instructions">
+                    <h3>Instructions:</h3>
+                    <ul>
+                        <li>Type a task in the input field and click "Add Task" to add it to the list</li>
+                        <li>Click the checkmark button to mark a task as completed</li>
+                        <li>Click the trash button to delete a task from the list</li>
+                        <li>Implement all functionality using JavaScript DOM manipulation</li>
+                    </ul>
+                </div>
+
+                <div class="todo-container">
+                    <div class="todo-input">
+                        <input type="text" id="todoInput" placeholder="Enter a new task...">
+                        <button id="addTodoBtn">Add Task</button>
+                    </div>
+
+                    <ul id="todoList" class="todo-list">
+                        <!-- To-do items will be added here dynamically -->
+                        <li class="todo-item">
+                            <span class="todo-text">Complete JavaScript DOM exercises</span>
+                            <div class="todo-actions">
+                                <button class="complete-btn">✓</button>
+                                <button class="delete-btn">✗</button>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // write script here
+        const todoInput = document.getElementById('todoInput');
+        const addTodoBtn = document.getElementById('addTodoBtn');
+        const  todoList = document.getElementById('todoList');
+        addTodoBtn.addEventListener('click', function (){
+            const todoText = todoInput.value.trim();
+            console.log(todoText);
+            if(!todoText){
+                return;
+            }
+            const todoItem = document.createElement("li");
+            todoItem.className = 'todo-item';
+            todoItem.innerHTML = `
+                <span class="todo-text">${todoText}</span>
+                <div class="todo-actions">
+                         <button class="complete-btn">✓</button>
+                                <button class="delete-btn">✗</button>
+                </div>
+            `;
+            
+            todoList.appendChild(todoItem);
+            todoInput.value = '';
+
+            todoItem.querySelector('.complete-btn').addEventListener('click', ()=>{
+                todoItem.classList.toggle('completed');
+            });
+
+            todoItem.querySelector('.delete-btn').addEventListener('click', ()=>{
+                todoItem.remove();
+            });
+
+        });
+
+        todoInput.addEventListener('keypress', function(e){
+            if(e.key === 'Enter'){
+                addTodoBtn.click();
+            }
+        });
+
+        const exampleCompleteBtn = document.querySelector('.todo-item .complete-btn');
+        const exampleDeleteBtn = document.querySelector('.todo-item .delete-btn');
+        exampleCompleteBtn.addEventListener('click', ()=>{
+           document.querySelector('.todo-item').classList.toggle('completed');
+        });
+
+        exampleDeleteBtn.addEventListener('click',()=>{
+            document.querySelector('.todo-item').remove();
+           
+        })
+    </script>
+</body>
+
+</html>

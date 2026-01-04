@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #166088;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --info-color: #17a2b8;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            transition: var(--transition);
+            padding-bottom: 100px;
+        }
+
+        body.dark-mode {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .subtitle {
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+
+        .dark-mode .subtitle {
+            color: #adb5bd;
+        }
+
+        .exercises-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+        }
+
+        .exercise {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .dark-mode .exercise {
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+        }
+
+        .exercise-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .exercise-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        h2 {
+            color: var(--primary-color);
+        }
+
+        .instructions {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .dark-mode .instructions {
+            background-color: #2d2d2d;
+        }
+
+        .instructions h3 {
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .instructions ul {
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+        }
+
+        /* Dark/Light Mode Exercise */
+        .theme-toggle {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .toggle-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .light-btn {
+            background-color: var(--warning-color);
+            color: var(--dark-color);
+        }
+
+        .dark-btn {
+            background-color: var(--dark-color);
+            color: white;
+        }
+
+        .auto-toggle {
+            background-color: var(--info-color);
+            color: white;
+        }
+
+        .toggle-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Exercise 1: Dark/Light Mode -->
+        <div class="exercise">
+            <div class="exercise-title">
+                <span class="exercise-number">1</span>
+                <h2>Dark and Light Mode Toggle</h2>
+            </div>
+
+            <div class="instructions">
+                <h3>Instructions:</h3>
+                <ul>
+                    <li>Click "Light Mode" to switch to light theme</li>
+                    <li>Click "Dark Mode" to switch to dark theme</li>
+                    <li>Click "Auto Toggle" to automatically switch between themes every 3 seconds</li>
+                    <li>Implement the toggle functionality using JavaScript DOM manipulation</li>
+                </ul>
+            </div>
+            <div class="theme-toggle">
+                <button id="darkModeBtn" class="toggle-btn dark-btn">Dark Mode</button>
+                <button id="lightModeBtn" class="toggle-btn light-btn">Light Mode</button>
+                <button id="autoToggleBtn" class="toggle-btn auto-toggle">Auto Toggle</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+	const darkModeBtn = document.getElementById('darkModeBtn');
+    darkModeBtn.addEventListener('click', function (){
+        document.body.className = 'dark-mode';
+    });
+    const lightModeBtn = document.getElementById('lightModeBtn');
+    lightModeBtn.addEventListener('click', function(){
+        document.body.classList.remove('dark-mode');
+    });
+    const autoToggleBtn = document.getElementById('autoToggleBtn');
+        let autoToggleInterval = null;
+        autoToggleBtn.addEventListener('click', function () {
+            // if(document.body.classList.contains('dark-mode')){
+            //     document.body.className = '';
+            // }else{
+            //     document.body.className = 'dark-mode';
+            // }
+
+            if (autoToggleInterval) {
+                autoToggleBtn.textContent = 'Auto Toggle';
+                clearInterval(autoToggleInterval);
+                autoToggleInterval = null;
+                
+            } else {
+                autoToggleInterval = setInterval(() => {
+                    document.body.classList.toggle('dark-mode');
+                }, 3000);
+                autoToggleBtn.textContent = 'Stop auto toggle';
+                autoToggleBtn.style.color = 'red';
+            }
+           
+        });
+
+</script>
+</body>
+</html>
